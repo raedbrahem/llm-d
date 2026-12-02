@@ -78,3 +78,22 @@ def test_release_readme_matrices_are_md060_compact():
         assert section is not None
         table_lines = [line for line in section.splitlines() if line.startswith("|")]
         _assert_md060_compact_table(table_lines)
+
+
+def test_release_readme_has_release_matrix_sentinels():
+    # sync-release-matrix.py --fix needs both container sentinels around the
+    # per-release sections, or the release-matrix workflow fails (#3154).
+    release = _load_script("sync_release_matrix", "sync-release-matrix.py")
+    content = mc.read_readme()
+
+    container = mc.extract_matrix(content, release.MATRIX_START, release.MATRIX_END)
+    assert container is not None, (
+        f"release/README.md must contain {release.MATRIX_START} and {release.MATRIX_END}"
+    )
+    series_list = release.SECTION_RE.findall(content)
+    assert series_list
+    for series in series_list:
+        start, end = release.series_markers(series)
+        assert start in container and end in container, (
+            f"{series} section must sit inside the release matrix sentinels"
+        )

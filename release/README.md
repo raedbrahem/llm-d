@@ -58,6 +58,7 @@ This document describes the release process for llm-d. The release dates should 
 | [Fast Model Actuation + KEDA Autoscaling](../guides/fast-model-actuation/fast-model-actuation-keda/README.md) | [![vLLM GPU](https://img.shields.io/endpoint?url=https://llm-d.github.io/llm-d/badges/fast-model-actuation-keda-ocp_release-1.0.json)](https://github.com/llm-d/llm-d/actions/workflows/nightly-e2e-fast-model-actuation-keda-ibm-acc-gpu-vllm-x.yaml) | | | | |
 | [Agentic API](../guides/agentic-api/README.md) | | | [![vLLM GPU](https://img.shields.io/endpoint?url=https://llm-d.github.io/llm-d/badges/agentic-api-gke_release-1.0.json)](https://github.com/llm-d/llm-d/actions/workflows/nightly-e2e-agentic-api-gke-acc-gpu-vllm-x.yaml) | | |
 <!-- RELEASE-MATRIX-release-1.0-END -->
+<!-- RELEASE-MATRIX-END -->
 
 ## Phases
 
